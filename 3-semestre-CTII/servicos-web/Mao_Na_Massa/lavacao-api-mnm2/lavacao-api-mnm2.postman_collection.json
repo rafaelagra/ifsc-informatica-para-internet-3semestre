@@ -1,0 +1,1037 @@
+{
+  "info": {
+    "name": "Lavação API - Mão na Massa 2",
+    "description": "Rode as pastas na ordem 1 a 8 com a aplicação recém-iniciada (banco vazio). Autenticação padrão: admin / admin123.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "admin123",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Marcas",
+      "item": [
+        {
+          "name": "POST criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            },
+            "description": "Esperado: 201 Created",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Chevrolet\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "GET por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/marcas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "PUT atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/marcas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Chevrolet Brasil\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Cores",
+      "item": [
+        {
+          "name": "POST criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cores"
+              ]
+            },
+            "description": "Esperado: 201 Created",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Prata\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cores"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "GET por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cores/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cores",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "PUT atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cores/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cores",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Prata Metálico\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Clientes",
+      "item": [
+        {
+          "name": "POST criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "description": "Esperado: 201 Created",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Souza\",\n  \"celular\": \"(48) 99999-1234\",\n  \"email\": \"maria.souza@email.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "GET por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "PUT atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Souza Lima\",\n  \"celular\": \"(48) 98888-4321\",\n  \"email\": \"maria.lima@email.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Modelos",
+      "item": [
+        {
+          "name": "POST criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/modelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "modelos"
+              ]
+            },
+            "description": "Esperado: 201 Created",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Onix\",\n  \"marca\": {\n    \"id\": 1\n  },\n  \"categoria\": \"MEDIO\",\n  \"motor\": {\n    \"potencia\": 116,\n    \"tipoCombustivel\": \"FLEX\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/modelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "modelos"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "GET por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/modelos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "modelos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "PUT atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/modelos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "modelos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Onix Plus\",\n  \"marca\": {\n    \"id\": 1\n  },\n  \"categoria\": \"GRANDE\",\n  \"motor\": {\n    \"potencia\": 116,\n    \"tipoCombustivel\": \"FLEX\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Veículos",
+      "item": [
+        {
+          "name": "POST criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/veiculos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "veiculos"
+              ]
+            },
+            "description": "Esperado: 201 Created",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"abc-1d23\",\n  \"observacoes\": \"Risco leve na porta traseira\",\n  \"cor\": {\n    \"id\": 1\n  },\n  \"modelo\": {\n    \"id\": 1\n  },\n  \"proprietario\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/veiculos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "veiculos"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "GET por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/veiculos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "veiculos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK"
+          }
+        },
+        {
+          "name": "PUT atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/veiculos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "veiculos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 OK",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC1D23\",\n  \"observacoes\": \"Lavação completa com cera\",\n  \"cor\": {\n    \"id\": 1\n  },\n  \"modelo\": {\n    \"id\": 1\n  },\n  \"proprietario\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Erros e regras (rodar com dados cadastrados)",
+      "item": [
+        {
+          "name": "400 - validação (marca sem nome)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            },
+            "description": "Esperado: 400 com lista de campos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - validação (cliente com e-mail e celular inválidos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "description": "Esperado: 400 com 3 campos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Jo\",\n  \"celular\": \"48999\",\n  \"email\": \"email-invalido\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - enum inválido (categoria)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/modelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "modelos"
+              ]
+            },
+            "description": "Esperado: 400 JSON inválido",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Teste\",\n  \"marca\": {\n    \"id\": 1\n  },\n  \"categoria\": \"ENORME\",\n  \"motor\": {\n    \"potencia\": 100,\n    \"tipoCombustivel\": \"FLEX\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 - placa em formato inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/veiculos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "veiculos"
+              ]
+            },
+            "description": "Esperado: 400",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"12345\",\n  \"cor\": {\n    \"id\": 1\n  },\n  \"modelo\": {\n    \"id\": 1\n  },\n  \"proprietario\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "404 - marca inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/marcas/99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas",
+                "99"
+              ]
+            },
+            "description": "Esperado: 404"
+          }
+        },
+        {
+          "name": "404 - modelo com marca inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/modelos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "modelos"
+              ]
+            },
+            "description": "Esperado: 404 Marca de id 99 não encontrada",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Fantasma\",\n  \"marca\": {\n    \"id\": 99\n  },\n  \"categoria\": \"PADRAO\",\n  \"motor\": {\n    \"potencia\": 80,\n    \"tipoCombustivel\": \"GASOLINA\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409 - marca duplicada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            },
+            "description": "Esperado: 409",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"chevrolet brasil\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409 - placa duplicada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/veiculos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "veiculos"
+              ]
+            },
+            "description": "Esperado: 409",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC-1D23\",\n  \"cor\": {\n    \"id\": 1\n  },\n  \"modelo\": {\n    \"id\": 1\n  },\n  \"proprietario\": {\n    \"id\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409 - excluir marca com modelos",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/marcas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas",
+                "1"
+              ]
+            },
+            "description": "Esperado: 409"
+          }
+        },
+        {
+          "name": "409 - excluir cliente com veículos",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            },
+            "description": "Esperado: 409"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Segurança",
+      "item": [
+        {
+          "name": "401 - sem usuário e senha",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            },
+            "description": "Esperado: 401 Unauthorized",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "200 - user pode consultar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            },
+            "description": "Esperado: 200 OK",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "user123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "403 - user NÃO pode cadastrar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/marcas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas"
+              ]
+            },
+            "description": "Esperado: 403 Forbidden",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Fiat\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "user123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Exclusões (na ordem: veículo, modelo, cliente, cor, marca)",
+      "item": [
+        {
+          "name": "DELETE veículo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/veiculos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "veiculos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 204"
+          }
+        },
+        {
+          "name": "DELETE modelo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/modelos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "modelos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 204"
+          }
+        },
+        {
+          "name": "DELETE cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            },
+            "description": "Esperado: 204"
+          }
+        },
+        {
+          "name": "DELETE cor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cores/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cores",
+                "1"
+              ]
+            },
+            "description": "Esperado: 204"
+          }
+        },
+        {
+          "name": "DELETE marca",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/marcas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "marcas",
+                "1"
+              ]
+            },
+            "description": "Esperado: 204"
+          }
+        },
+        {
+          "name": "GET veículo excluído (confirmação)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/veiculos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "veiculos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 404"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cabeçalho padrão de todo pom.xml: diz ao Maven qual "dialeto" de XML estamos usando -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<!-- Versão do modelo de POM (sempre 4.0.0 no Maven atual) -->
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- PARENT: herdamos as configurações do Spring Boot.
+	     É como um "kit de peças compatíveis": ele já define as versões de centenas
+	     de bibliotecas que funcionam bem juntas, por isso quase nenhuma dependência
+	     abaixo precisa de <version>. -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<!-- Mesma versão usada no Mão na Massa 1 -->
+		<version>4.1.1</version>
+		<relativePath/> <!-- procura o parent no repositório remoto, não numa pasta local -->
+	</parent>
+
+	<!-- Identidade do projeto: "sobrenome" (groupId), "nome" (artifactId) e versão -->
+	<groupId>br.edu.ifsc.fln.lavacao</groupId>
+	<artifactId>lavacao-api</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>lavacao-api</name>
+	<description>API REST para gestão de veículos de uma lavação - Mão na Massa 2</description>
+
+	<properties>
+		<!-- Versão do Java usada para compilar o projeto -->
+		<java.version>17</java.version>
+	</properties>
+
+	<dependencies>
+
+		<!-- ===================== JÁ EXISTIAM NO MÃO NA MASSA 1 ===================== -->
+
+		<!-- Spring MVC + servidor Tomcat embutido: é o que permite criar endpoints REST -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<!-- Spring Data JPA + Hibernate: faz a ponte entre as classes Java e as tabelas do banco -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+
+		<!-- Console web do H2 (http://localhost:8080/h2-console) para "espiar" o banco pelo navegador -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-h2console</artifactId>
+		</dependency>
+
+		<!-- Banco de dados H2 em memória. scope runtime = só é necessário ao executar, não ao compilar -->
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- ===================== NOVAS NO MÃO NA MASSA 2 (FASE 1) ===================== -->
+
+		<!-- LOMBOK: gera getters, setters, equals e hashCode durante a compilação.
+		     optional=true: não "vaza" para outros projetos que dependam deste -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- JAKARTA BEAN VALIDATION: anotações como @NotBlank, @Email, @Size.
+		     Vamos usá-las nos DTOs (Fase 5), mas já deixamos a biblioteca disponível -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<!-- ===================== NOVAS NO MÃO NA MASSA 2 (FASES 5 E 6) ===================== -->
+
+		<!-- MODELMAPPER: copia automaticamente os dados de um objeto para outro
+		     (entidade -> DTO e DTO -> entidade), evitando dezenas de linhas de "set(get())".
+		     Não é do Spring, por isso a versão precisa ser informada. -->
+		<dependency>
+			<groupId>org.modelmapper</groupId>
+			<artifactId>modelmapper</artifactId>
+			<version>3.2.0</version>
+		</dependency>
+
+		<!-- SWAGGER (springdoc-openapi): gera a documentação da API e uma página web
+		     (http://localhost:8080/swagger-ui.html) onde é possível testar os endpoints.
+		     A linha 3.x é a compatível com o Spring Boot 4. -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+
+		<!-- SPRING SECURITY: autenticação (quem é você?) e autorização (o que você pode fazer?).
+		     ATENÇÃO: ao ser adicionada, passa a proteger TODOS os endpoints. As regras
+		     de quem pode acessar o quê ficam na classe security/SecurityConfig.java -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<!-- ===================== TESTES ===================== -->
+
+		<!-- Ferramentas de teste para a camada JPA (repositórios) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Ferramentas de teste para a camada web (controllers); inclui JUnit 5 e Mockito -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Compilador Java: dizemos explicitamente que o Lombok é um "processador de anotações",
+			     ou seja, um programa que roda DURANTE a compilação e escreve código por nós.
+			     ${lombok.version} vem do parent do Spring Boot, por isso não fixamos a versão aqui. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+
+			<!-- Plugin do Spring Boot: empacota a aplicação num .jar executável (java -jar ...) -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<!-- O Lombok só trabalha na compilação; depois disso não serve para nada.
+					     Por isso o excluímos do pacote final (mesma orientação do e-book). -->
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
